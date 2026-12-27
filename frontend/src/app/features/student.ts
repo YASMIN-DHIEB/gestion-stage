@@ -127,8 +127,10 @@ export class Student {
   constructor() {
     // The server returns only the signed-in student's internship
     this.api.list('stages').subscribe({ next: list => {
-      this.stage.set(list[0] ?? null);
-      if (list[0]) this.load();
+      // Show the current internship first, not simply the oldest one
+      const current = list.find(s => s['statut'] === 'EN_COURS') ?? list[0];
+      this.stage.set(current ?? null);
+      if (current) this.load();
     }, error: this.fail });
   }
 

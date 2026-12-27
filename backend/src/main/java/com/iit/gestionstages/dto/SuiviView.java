@@ -1,6 +1,6 @@
 package com.iit.gestionstages.dto;
 
-import com.iit.gestionstages.entity.Suivi;
+import com.iit.gestionstages.service.Suivi;
 import com.iit.gestionstages.entity.TypeSuivi;
 import java.time.LocalDate;
 

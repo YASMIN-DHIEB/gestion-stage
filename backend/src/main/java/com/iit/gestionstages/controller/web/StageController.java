@@ -156,6 +156,8 @@ public class StageController {
                     return LIST;
                 } catch (EntityNotFoundException ex) {
                     return notFound(redirect);
+                } catch (com.iit.gestionstages.service.RegleMetierException ex) {
+                    errors.reject("stage.regle", ex.getMessage());
                 } catch (DataAccessException ex) {
                     errors.reject("stage.save", "Enregistrement impossible. Vérifiez les données et réessayez.");
                 }

@@ -53,7 +53,7 @@ CREATE TABLE reunions (
     compte_rendu VARCHAR(255),
     stage_id BIGINT NOT NULL,
     CONSTRAINT fk_reunion_stage
-        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        FOREIGN KEY (stage_id) REFERENCES stages(id) ON DELETE CASCADE
 );
 
 CREATE TABLE observations (
@@ -63,7 +63,7 @@ CREATE TABLE observations (
     type VARCHAR(255) NOT NULL,
     stage_id BIGINT NOT NULL,
     CONSTRAINT fk_observation_stage
-        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        FOREIGN KEY (stage_id) REFERENCES stages(id) ON DELETE CASCADE
 );
 
 CREATE TABLE etapes_suivi (
@@ -76,7 +76,7 @@ CREATE TABLE etapes_suivi (
     commentaire_validation VARCHAR(255),
     stage_id BIGINT NOT NULL,
     CONSTRAINT fk_etape_suivi_stage
-        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        FOREIGN KEY (stage_id) REFERENCES stages(id) ON DELETE CASCADE
 );
 
 CREATE TABLE livrables (
@@ -89,5 +89,5 @@ CREATE TABLE livrables (
     statut VARCHAR(255) NOT NULL,
     stage_id BIGINT NOT NULL,
     CONSTRAINT fk_livrable_stage
-        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        FOREIGN KEY (stage_id) REFERENCES stages(id) ON DELETE CASCADE
 );
