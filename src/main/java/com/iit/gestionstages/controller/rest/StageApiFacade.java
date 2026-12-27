@@ -34,7 +34,7 @@ public class StageApiFacade {
         this.enseignantService = enseignantService;
         this.entrepriseService = entrepriseService;
     }
-        public void delete(Long id) {
+    public void delete(Long id) {
         stageService.deleteById(id);
     }
     @Transactional(readOnly = true)

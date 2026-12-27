@@ -1,0 +1,77 @@
+<header>
+  <h1>{{ resource().title }}</h1>
+  <div id="tools">
+    <input type="search" placeholder="Rechercher" aria-label="Rechercher"
+           (input)="query.set($any($event.target).value)">
+    @if (resource().path === 'stages') {
+      <select aria-label="Étudiant" (change)="studentId.set($any($event.target).value)">
+        <option value="">Tous les étudiants</option>
+        @for (o of options()['etudiants']; track o[0]) { <option [value]="o[0]">{{ o[1] }}</option> }
+      </select>
+      <select aria-label="Encadrant" (change)="teacherId.set($any($event.target).value)">
+        <option value="">Tous les encadrants</option>
+        @for (o of options()['enseignants']; track o[0]) { <option [value]="o[0]">{{ o[1] }}</option> }
+      </select>
+    }
+    <button class="primary" type="button" (click)="open()">Ajouter</button>
+  </div>
+</header>
+<p class="error" role="alert">{{ error() }}</p>
+
+<section [class]="resource().path === 'stages' ? 'grid' : 'list'">
+  @for (x of visible(); track x.id) {
+    @if (resource().path === 'stages') {
+      <article class="card">
+        <span class="pill" [class]="x['statut']">{{ label(x['statut']) }}</span>
+        <h2>{{ x['sujet'] }}</h2>
+        <div>{{ x['etudiantNom'] }} chez {{ x['entrepriseNom'] }}<br>
+          <small>Encadrant : {{ x['enseignantNom'] }}</small></div>
+        <div class="route"><i [style.width.%]="progress(x)"></i></div>
+        <small class="dates"><span>{{ $any(x['dateDebut']) | date: 'dd/MM/yyyy' }}</span>
+          <span>{{ $any(x['dateFin']) | date: 'dd/MM/yyyy' }}</span></small>
+        <div class="actions">
+          <button type="button" (click)="open(x)">Modifier</button>
+          <button type="button" class="danger" (click)="remove(x)">Supprimer</button>
+        </div>
+      </article>
+    } @else {
+      <div class="row">
+        <div class="who">
+          <b>{{ x['raisonSociale'] ?? x['nom'] + ' ' + x['prenom'] }}</b>
+          <small>{{ x['email'] }}</small>
+        </div>
+        <div class="actions">
+          @if (resource().path !== 'entreprises') { <button type="button" (click)="createAccess(x)">{{ hasAccess(x) ? 'Changer le mot de passe' : 'Créer l’accès' }}</button>
+          @if (hasAccess(x)) { <span class="pill TERMINE">Accès actif</span> } }
+          <button type="button" (click)="open(x)">Modifier</button>
+          <button type="button" class="danger" (click)="remove(x)">Supprimer</button>
+        </div>
+      </div>
+    }
+  } @empty {
+    <p>Aucun élément à afficher.</p>
+  }
+</section>
+
+<dialog #drawer>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <h2>{{ resource().title }}</h2>
+    @for (f of resource().fields; track f.name) {
+      @if (form.controls[f.name]) {
+        <label>{{ f.label }}
+          @if (f.type === 'select') {
+            <select [formControlName]="f.name">
+              <option value="">Choisir</option>
+              @for (o of options()[f.source!]; track o[0]) { <option [value]="o[0]">{{ o[1] }}</option> }
+            </select>
+          } @else {
+            <input [type]="f.type ?? 'text'" [formControlName]="f.name">
+          }
+        </label>
+      }
+    }
+    <p class="error" role="alert">{{ formError() }}</p>
+    <button class="primary">Enregistrer</button>
+    <button type="button" (click)="close()">Annuler</button>
+  </form>
+</dialog>
