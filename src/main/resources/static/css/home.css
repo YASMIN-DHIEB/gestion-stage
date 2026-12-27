@@ -1,0 +1,50 @@
+.welcome {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid #d6e0ea;
+    border-radius: 0.75rem;
+    background: white;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    color: #3566a0;
+    font-weight: 600;
+}
+
+.welcome h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.welcome p:last-child {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.dashboard {
+    margin-top: 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.dashboard-card {
+    padding: 1.25rem;
+    border: 1px solid #d6e0ea;
+    border-radius: 0.75rem;
+    background: white;
+    scroll-margin-top: 1rem;
+}
+
+.dashboard-card h3 {
+    margin: 0;
+}
+
+.dashboard-card p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}

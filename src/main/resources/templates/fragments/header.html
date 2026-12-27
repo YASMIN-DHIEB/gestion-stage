@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="header">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}">Gestion des stages</a>
+        <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+    </div>
+</header>
+</body>
+</html>
