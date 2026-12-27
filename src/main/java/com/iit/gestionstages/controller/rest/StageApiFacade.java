@@ -34,6 +34,9 @@ public class StageApiFacade {
         this.enseignantService = enseignantService;
         this.entrepriseService = entrepriseService;
     }
+        public void delete(Long id) {
+        stageService.deleteById(id);
+    }
     @Transactional(readOnly = true)
     public List<StageResponse> search(Long etudiantId, Long enseignantId) {
         List<Stage> stages;

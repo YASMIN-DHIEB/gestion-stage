@@ -15,7 +15,7 @@ const PAGES = {
         ['raisonSociale', 'Raison sociale', 'text', true], ['adresse', 'Adresse'],
         ['secteurActivite', 'Secteur'], ['email', 'Email', 'email'],
         ['telephone', 'Téléphone'], ['siteWeb', 'Site web']] },
-    stages: { title: 'Stages', noDelete: true, fields: [
+    stages: { title: 'Stages',  fields: [
         ['sujet', 'Sujet', 'text', true], ['description', 'Description'],
         ['dateDebut', 'Début', 'date', true], ['dateFin', 'Fin', 'date', true],
         ['statut', 'Statut', 'select', true, 'statuts'],
