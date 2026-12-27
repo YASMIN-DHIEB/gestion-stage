@@ -1,0 +1,11 @@
+/* CSR page only: the shared layout comes from /css/style.css */
+#tabs button { background: transparent; color: white; border: 0; cursor: pointer; font: inherit; }
+#message { color: #a11; font-weight: 600; }
+#form { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; align-items: end; }
+#form label { display: flex; flex-direction: column; gap: .25rem; }
+input, select, button { padding: .45rem; font: inherit; }
+#filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.table-wrap { overflow-x: auto; margin-block: 1.5rem; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { border: 1px solid #ccd6e0; padding: .5rem; text-align: left; }
+td button { margin-right: .35rem; }
