@@ -7,6 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/etudiants.css}">
     <link rel="stylesheet" th:href="@{/css/suivi.css}">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <script th:src="@{/js/theme.js}"></script>
 </head>
 <body>
     <header th:replace="~{fragments/header :: header}"></header>
@@ -23,7 +25,7 @@
                 <select id="statut" name="statut">
                     <option value="">Tous les statuts</option>
                     <option th:each="option : ${statuts}" th:value="${option.name()}"
-                            th:selected="${statut == option.name()}" th:text="${option.name()}"></option>
+                            th:selected="${statut == option.name()}" th:text="#{${'statut.' + option.name()}}"></option>
                 </select>
             </div>
             <div class="student-actions">
@@ -55,7 +57,7 @@
                         <td th:text="${stage.entreprise.raisonSociale}"></td>
                         <td th:text="${stage.dateDebut}"></td>
                         <td th:text="${stage.dateFin}"></td>
-                        <td th:text="${stage.statut}"></td>
+                        <td th:attr="data-statut=${stage.statut}" th:text="#{${'statut.' + stage.statut}}"></td>
                         <td><a class="button secondary" th:href="@{/stages/{id}(id=${stage.id})}">Détails</a></td>
                     </tr>
                 </tbody>

@@ -7,6 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/etudiants.css}">
     <link rel="stylesheet" th:href="@{/css/stages.css}">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <script th:src="@{/js/theme.js}"></script>
 </head>
 <body>
     <header th:replace="~{fragments/header :: header}"></header>
@@ -22,7 +24,7 @@
                 <dt>Entreprise</dt><dd th:text="${stage.entreprise.raisonSociale}"></dd>
                 <dt>Date de début</dt><dd th:text="${stage.dateDebut}"></dd>
                 <dt>Date de fin</dt><dd th:text="${stage.dateFin}"></dd>
-                <dt>Statut</dt><dd th:text="${stage.statut}"></dd>
+                <dt>Statut</dt><dd th:attr="data-statut=${stage.statut}" th:text="#{${'statut.' + stage.statut}}"></dd>
             </dl>
             <div class="student-actions">
                 <a class="button" th:href="@{/stages/{id}/modifier(id=${stage.id})}">Modifier</a>
@@ -32,6 +34,21 @@
                     <button class="button danger" type="submit">Supprimer</button>
                 </form>
             </div>
+        </section>
+        <section class="student-panel follow-up">
+            <h2>Suivi du stage</h2>
+            <p th:if="${#lists.isEmpty(suivis)}">Aucune entrée de suivi pour ce stage.</p>
+            <ul class="timeline" th:unless="${#lists.isEmpty(suivis)}">
+                <li th:each="entry : ${suivis}">
+                    <small><span th:text="#{${'type.' + entry.type}}"></span>, <span th:text="${entry.date}"></span></small>
+                    <strong th:text="${entry.titre}"></strong>
+                    <span th:text="${entry.contenu}"></span>
+                    <a th:if="${entry.lien != null and (#strings.startsWith(entry.lien, 'http://') or #strings.startsWith(entry.lien, 'https://'))}"
+                       th:href="${entry.lien}" target="_blank" rel="noopener">Ouvrir le livrable</a>
+                    <span class="pill" th:if="${entry.type.name() == 'ETAPE'}"
+                          th:text="${entry.valide} ? 'Étape validée' : 'En attente de validation'"></span>
+                </li>
+            </ul>
         </section>
     </main>
     <footer th:replace="~{fragments/footer :: footer}"></footer>

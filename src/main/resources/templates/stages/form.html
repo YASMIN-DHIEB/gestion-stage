@@ -7,6 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/etudiants.css}">
     <link rel="stylesheet" th:href="@{/css/stages.css}">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <script th:src="@{/js/theme.js}"></script>
 </head>
 <body>
     <header th:replace="~{fragments/header :: header}"></header>
@@ -42,7 +44,7 @@
                     <label for="statut">Statut</label>
                     <select id="statut" th:field="*{statut}">
                         <option value="">Sélectionner un statut</option>
-                        <option th:each="statut : ${statuts}" th:value="${statut}" th:text="${statut}"></option>
+                        <option th:each="statut : ${statuts}" th:value="${statut}" th:text="#{${'statut.' + statut.name()}}"></option>
                     </select>
                     <span class="field-error" th:errors="*{statut}"></span>
                 </div>

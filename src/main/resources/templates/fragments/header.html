@@ -6,6 +6,11 @@
     <div class="header-inner">
         <a class="brand" th:href="@{/}">Gestion des stages</a>
         <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+        <div class="header-tools">
+            <a href="#" th:href="@{/app/index.html}">Espace Angular</a>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème">☀ / ☾</button>
+            <form method="post" th:action="@{/logout}"><button type="submit">Se déconnecter</button></form>
+        </div>
     </div>
 </header>
 </body>

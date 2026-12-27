@@ -7,6 +7,7 @@ import com.iit.gestionstages.service.EnseignantService;
 import com.iit.gestionstages.service.EntrepriseService;
 import com.iit.gestionstages.service.EtudiantService;
 import com.iit.gestionstages.service.StageService;
+import com.iit.gestionstages.suivi.SuiviService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.Validator;
@@ -28,15 +29,17 @@ public class StageController {
     private final EnseignantService enseignantService;
     private final EntrepriseService entrepriseService;
     private final Validator validator;
+    private final SuiviService suiviService;
 
     public StageController(StageService stageService, EtudiantService etudiantService,
                            EnseignantService enseignantService, EntrepriseService entrepriseService,
-                           Validator validator) {
+                           Validator validator, SuiviService suiviService) {
         this.stageService = stageService;
         this.etudiantService = etudiantService;
         this.enseignantService = enseignantService;
         this.entrepriseService = entrepriseService;
         this.validator = validator;
+        this.suiviService = suiviService;
     }
 
     @InitBinder("stageForm")
@@ -71,6 +74,7 @@ public class StageController {
             return notFound(redirect);
         }
         model.addAttribute("stage", stage.get());
+        model.addAttribute("suivis", suiviService.findByStage(id));
         return "stages/details";
     }
 
