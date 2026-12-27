@@ -45,3 +45,49 @@ CREATE TABLE stages (
     CONSTRAINT fk_stage_entreprise
         FOREIGN KEY (entreprise_id) REFERENCES entreprises(id)
 );
+CREATE TABLE reunions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    date_heure DATETIME NOT NULL,
+    lieu VARCHAR(255),
+    sujet VARCHAR(255) NOT NULL,
+    compte_rendu VARCHAR(255),
+    stage_id BIGINT NOT NULL,
+    CONSTRAINT fk_reunion_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+);
+
+CREATE TABLE observations (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    date_observation DATE NOT NULL,
+    contenu VARCHAR(255) NOT NULL,
+    type VARCHAR(255) NOT NULL,
+    stage_id BIGINT NOT NULL,
+    CONSTRAINT fk_observation_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+);
+
+CREATE TABLE etapes_suivi (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(255) NOT NULL,
+    description VARCHAR(255),
+    date_debut DATE NOT NULL,
+    date_fin DATE,
+    statut VARCHAR(255) NOT NULL,
+    commentaire_validation VARCHAR(255),
+    stage_id BIGINT NOT NULL,
+    CONSTRAINT fk_etape_suivi_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+);
+
+CREATE TABLE livrables (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(255) NOT NULL,
+    description VARCHAR(255),
+    lien VARCHAR(255),
+    date_depot DATE,
+    date_limite DATE,
+    statut VARCHAR(255) NOT NULL,
+    stage_id BIGINT NOT NULL,
+    CONSTRAINT fk_livrable_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+);
