@@ -200,6 +200,31 @@ class StageServiceImplTest {
         verify(stageRepository, never()).save(any(Stage.class));
     }
 
+    @Test
+    void deleteById_deletesOnlyTheExistingStage() {
+        Long id = 1L;
+        Stage stage = newStage("Application", "Description",
+                LocalDate.of(2026, 1, 1), LocalDate.of(2026, 2, 1),
+                StatutStage.EN_COURS, newEtudiant(1L), newEnseignant(1L), newEntreprise(1L));
+        when(stageRepository.findById(id)).thenReturn(Optional.of(stage));
+
+        stageService.deleteById(id);
+
+        verify(stageRepository).findById(id);
+        verify(stageRepository).delete(stage);
+    }
+
+    @Test
+    void deleteById_throwsWhenStageDoesNotExist() {
+        Long id = 99L;
+        when(stageRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> stageService.deleteById(id));
+
+        verify(stageRepository).findById(id);
+        verify(stageRepository, never()).delete(any(Stage.class));
+    }
+
     private Stage newStage(
             String sujet,
             String description,

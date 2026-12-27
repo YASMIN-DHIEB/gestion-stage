@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulaire stage | Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/etudiants.css}">
+    <link rel="stylesheet" th:href="@{/css/stages.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main id="main-content" class="page-container">
+        <section class="student-panel">
+            <h1 th:text="${stageId == null ? 'Ajouter un stage' : 'Modifier un stage'}"></h1>
+            <form class="student-form" method="post" th:object="${stageForm}"
+                  th:action="${stageId == null} ? @{/stages} : @{/stages/{id}(id=${stageId})}" novalidate>
+                <div class="notice error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                    <p th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+                </div>
+                <div class="form-field">
+                    <label for="sujet">Sujet</label>
+                    <input id="sujet" type="text" th:field="*{sujet}">
+                    <span class="field-error" th:errors="*{sujet}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" th:field="*{description}"></textarea>
+                    <span class="field-error" th:errors="*{description}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="dateDebut">Date de début</label>
+                    <input id="dateDebut" type="date" th:field="*{dateDebut}">
+                    <span class="field-error" th:errors="*{dateDebut}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="dateFin">Date de fin</label>
+                    <input id="dateFin" type="date" th:field="*{dateFin}">
+                    <span class="field-error" th:errors="*{dateFin}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="statut">Statut</label>
+                    <select id="statut" th:field="*{statut}">
+                        <option value="">Sélectionner un statut</option>
+                        <option th:each="statut : ${statuts}" th:value="${statut}" th:text="${statut}"></option>
+                    </select>
+                    <span class="field-error" th:errors="*{statut}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="etudiantId">Étudiant</label>
+                    <select id="etudiantId" th:field="*{etudiantId}">
+                        <option value="">Sélectionner un étudiant</option>
+                        <option th:each="e : ${etudiants}" th:value="${e.id}"
+                                th:text="|${e.matricule} — ${e.prenom} ${e.nom}|"></option>
+                    </select>
+                    <span class="field-error" th:errors="*{etudiantId}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="enseignantId">Enseignant</label>
+                    <select id="enseignantId" th:field="*{enseignantId}">
+                        <option value="">Sélectionner un enseignant</option>
+                        <option th:each="e : ${enseignants}" th:value="${e.id}"
+                                th:text="|${e.prenom} ${e.nom}|"></option>
+                    </select>
+                    <span class="field-error" th:errors="*{enseignantId}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="entrepriseId">Entreprise</label>
+                    <select id="entrepriseId" th:field="*{entrepriseId}">
+                        <option value="">Sélectionner une entreprise</option>
+                        <option th:each="e : ${entreprises}" th:value="${e.id}" th:text="${e.raisonSociale}"></option>
+                    </select>
+                    <span class="field-error" th:errors="*{entrepriseId}"></span>
+                </div>
+                <div class="student-actions">
+                    <button class="button" type="submit">Enregistrer</button>
+                    <a class="button secondary" th:href="@{/stages}">Annuler</a>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

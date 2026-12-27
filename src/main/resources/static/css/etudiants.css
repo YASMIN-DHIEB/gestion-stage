@@ -1,0 +1,105 @@
+.student-heading,
+.student-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.student-heading {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.student-heading h1 {
+    margin: 0;
+}
+
+.button {
+    display: inline-block;
+    border: 1px solid #23588e;
+    border-radius: 0.4rem;
+    padding: 0.55rem 0.85rem;
+    background: #23588e;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button.secondary {
+    background: white;
+    color: #23588e;
+}
+
+.button.danger {
+    border-color: #9c3030;
+    background: #9c3030;
+}
+
+.student-panel,
+.table-wrap {
+    padding: 1.25rem;
+    border: 1px solid #d6e0ea;
+    border-radius: 0.75rem;
+    background: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #d6e0ea;
+    vertical-align: top;
+}
+
+.student-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+}
+
+.form-field {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #8295a8;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+.notice {
+    padding: 0.8rem 1rem;
+    border-radius: 0.4rem;
+}
+
+.success {
+    color: #215638;
+    background: #e3f3e8;
+}
+
+.error,
+.field-error {
+    color: #842525;
+}
+
+.notice.error {
+    background: #fce8e8;
+}
