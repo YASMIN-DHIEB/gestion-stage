@@ -1,6 +1,0 @@
-services:
-  app:
-    environment:
-      APP_ADMIN_PASSWORD: Admin1234!
-    ports: !override
-      - "8081:8080"

@@ -7,6 +7,7 @@ Application universitaire de gestion des étudiants, enseignants, entreprises et
 - Java 21
 - Spring Boot 3.5.16
 - Spring MVC et Thymeleaf pour les pages HTML côté serveur
+- Angular 22 pour l’application cliente
 - Spring Data JPA et Hibernate pour la persistance
 - Jakarta Validation pour les formulaires
 - MySQL par défaut, H2 en mémoire avec le profil de développement `dev-h2`
@@ -14,7 +15,7 @@ Application universitaire de gestion des étudiants, enseignants, entreprises et
 
 ## Architecture et modèle
 
-Les contrôleurs Web appellent les interfaces de service. Les implémentations utilisent les repositories Spring Data JPA. Les templates Thymeleaf réutilisent les fragments d’en-tête, de navigation et de pied de page.
+Le dépôt est un monorepo composé de deux projets frères : `backend/` contient l’application Java et `frontend/` l’application Angular. Dans le backend, les contrôleurs appellent les services, qui utilisent les repositories Spring Data JPA. Les formulaires Thymeleaf utilisent des objets dédiés, sans lier les entités JPA aux requêtes.
 
 | Entité | Principaux champs |
 | --- | --- |
@@ -46,7 +47,7 @@ Le suivi accepte les paramètres `recherche` et `statut`. La recherche porte sur
 
 ## Prérequis
 
-Installer un JDK 21 et vérifier sa sélection avec `java -version`. Le wrapper fournit Maven. Un accès Internet peut être nécessaire au premier téléchargement des dépendances.
+Installer un JDK 21 et vérifier sa sélection avec `java -version`. Le wrapper fournit Maven. Node.js et npm sont nécessaires pour développer le frontend ; l’image Docker construit automatiquement Angular et l’inclut dans le JAR. Un accès Internet peut être nécessaire au premier téléchargement des dépendances.
 
 ## Démarrage avec MySQL
 
@@ -69,6 +70,7 @@ $env:DB_NAME = 'gestion_stages'
 $env:DB_USERNAME = Read-Host 'Utilisateur MySQL'
 $credential = Get-Credential -UserName $env:DB_USERNAME -Message 'Identifiants MySQL'
 $env:DB_PASSWORD = $credential.GetNetworkCredential().Password
+Set-Location backend
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -79,57 +81,54 @@ Ouvrir http://localhost:8080/. La connexion à une instance MySQL réelle reste 
 Le profil opt-in `dev-h2` utilise `jdbc:h2:mem:gestion_stages`. La base est temporaire, en mémoire, et ses données disparaissent à l’arrêt de l’application. Hibernate crée et supprime le schéma avec `create-drop`.
 
 ```powershell
-.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev-h2" "-Dspring-boot.run.arguments=--server.port=8081"
+.\backend\mvnw.cmd -f backend\pom.xml spring-boot:run "-Dspring-boot.run.profiles=dev-h2" "-Dspring-boot.run.arguments=--server.port=8081"
 ```
 
 Ouvrir http://localhost:8081/. La console H2 du profil est accessible à http://localhost:8081/h2-console avec l’URL JDBC ci-dessus, l’utilisateur `sa` et un mot de passe vide.
 
-Sur Linux ou macOS, utiliser `./mvnw` à la place de `.\mvnw.cmd` et définir les variables dans le terminal courant.
+Pour développer l’interface Angular séparément du backend, depuis la racine du dépôt :
+
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend start
+```
+
+Sur Linux ou macOS, utiliser `./mvnw` à la place de `.\mvnw.cmd` depuis `backend/` et définir les variables dans le terminal courant.
 
 ## Tests et compilation
 
 ```powershell
+Set-Location backend
 .\mvnw.cmd test
 .\mvnw.cmd clean verify
 ```
 
 Les tests utilisent H2 en mémoire. Ils comprennent des tests de services, de rendu MVC et de persistance, notamment la conservation des entités associées après suppression d’un stage.
 
-## Structure du projet
+## Docker
+
+`docker compose up --build` construit d’abord Angular, puis le backend avec les fichiers compilés dans le JAR. Les fichiers Angular générés sont ignorés par Git ; le build Docker ne dépend donc pas d’artefacts compilés committés.
+
+## Structure du dépôt
 
 ```text
-src/
-├── main/
-│   ├── java/com/iit/gestionstages/
-│   │   ├── GestionStagesApplication.java
-│   │   ├── config/
-│   │   ├── controller/
-│   │   │   ├── rest/                 # package réservé
-│   │   │   └── web/                  # contrôleurs MVC
-│   │   │       └── form/             # StageForm
-│   │   ├── dto/                      # package réservé
-│   │   ├── entity/
-│   │   ├── repository/
-│   │   └── service/
-│   │       └── impl/
-│   └── resources/
-│       ├── application.yml
-│       ├── application-dev-h2.yml
-│       ├── static/
-│       │   ├── css/
-│       │   └── js/
-│       └── templates/
-│           ├── home.html
-│           ├── fragments/
-│           ├── etudiants/
-│           ├── enseignants/
-│           ├── entreprises/
-│           ├── stages/
-│           └── suivi/
-└── test/java/com/iit/gestionstages/
-    ├── HomeControllerTest.java
-    ├── controller/web/
-    └── service/impl/
+backend/
+├── .mvn/
+├── mvnw, mvnw.cmd, pom.xml
+└── src/
+    ├── main/java/com/iit/gestionstages/
+    │   ├── config/
+    │   ├── controller/
+    │   ├── dto/
+    │   ├── entity/
+    │   ├── repository/
+    │   └── service/
+    ├── main/resources/
+    └── test/
+frontend/
+├── angular.json
+├── package.json
+└── src/
 ```
 
-Le fichier `pom.xml` définit les dépendances et versions. Les scripts `mvnw` et `mvnw.cmd` utilisent la distribution définie dans `.mvn/wrapper/maven-wrapper.properties`.
+Les packages backend suivent les couches : `config`, `controller`, `dto`, `entity`, `repository` et `service` (avec ses implémentations dans `service/impl`).

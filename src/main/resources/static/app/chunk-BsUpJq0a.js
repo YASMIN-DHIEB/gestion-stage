@@ -1,1 +1,0 @@
-var t={EN_ATTENTE:`En attente`,EN_COURS:`En cours`,TERMINE:`Terminé`,ANNULE:`Annulé`};export{t};

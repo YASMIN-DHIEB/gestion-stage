@@ -1,1 +1,0 @@
-import{$ as fe,X as dg,Z as ds,nt as gs,tt as g,v as Lh}from"./main-3NLSK74B.js";function d(){let r=g(Lh);return()=>r.get(`/api/stages`).pipe(gs(i=>i.length?dg(i.map(n=>r.get(`/api/stages/${n.id}/suivis`).pipe(fe(o=>{let t=o.filter(e=>e.type===`ETAPE`);return{stage:n,entries:o,progress:t.length?Math.round(100*t.filter(e=>e.valide).length/t.length):0}})))):ds([])))}export{d as t};

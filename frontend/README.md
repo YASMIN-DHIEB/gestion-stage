@@ -2,6 +2,8 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
 
+The frontend is a sibling project to `backend/`. The root Dockerfile builds it and packages its output into the Spring Boot application; generated files are not committed.
+
 ## Development server
 
 To start a local development server, run:
