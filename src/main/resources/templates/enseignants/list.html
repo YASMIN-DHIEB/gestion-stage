@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enseignants | Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/etudiants.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main id="main-content" class="page-container">
+        <div class="student-heading">
+            <h1>Enseignants</h1>
+            <a class="button" th:href="@{/enseignants/nouveau}">Ajouter un enseignant</a>
+        </div>
+        <p class="notice success" role="status" th:if="${success}" th:text="${success}"></p>
+        <p class="notice error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <p class="student-panel" th:if="${#lists.isEmpty(enseignants)}">Aucun résultat à afficher.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(enseignants)}">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Prénom</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Téléphone</th>
+                        <th scope="col">Spécialité</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${enseignants}">
+                        <td th:text="${item.nom}"></td>
+                        <td th:text="${item.prenom}"></td>
+                        <td th:text="${item.email}"></td>
+                        <td th:text="${item.telephone}"></td>
+                        <td th:text="${item.specialite}"></td>
+                        <td>
+                            <div class="student-actions">
+                                <a class="button secondary" th:href="@{/enseignants/{id}/modifier(id=${item.id})}">Modifier</a>
+                                <form method="post" th:action="@{/enseignants/{id}/supprimer(id=${item.id})}">
+                                    <button class="button danger" type="submit">Supprimer</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

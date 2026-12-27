@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détails du stage | Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/etudiants.css}">
+    <link rel="stylesheet" th:href="@{/css/stages.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main id="main-content" class="page-container">
+        <section class="student-panel">
+            <h1>Détails du stage</h1>
+            <dl class="stage-details">
+                <dt>Identifiant</dt><dd th:text="${stage.id}"></dd>
+                <dt>Sujet</dt><dd th:text="${stage.sujet}"></dd>
+                <dt>Description</dt><dd th:text="${stage.description}"></dd>
+                <dt>Étudiant</dt><dd th:text="|${stage.etudiant.prenom} ${stage.etudiant.nom} — ${stage.etudiant.matricule}|"></dd>
+                <dt>Enseignant</dt><dd th:text="|${stage.enseignant.prenom} ${stage.enseignant.nom}|"></dd>
+                <dt>Entreprise</dt><dd th:text="${stage.entreprise.raisonSociale}"></dd>
+                <dt>Date de début</dt><dd th:text="${stage.dateDebut}"></dd>
+                <dt>Date de fin</dt><dd th:text="${stage.dateFin}"></dd>
+                <dt>Statut</dt><dd th:text="${stage.statut}"></dd>
+            </dl>
+            <div class="student-actions">
+                <a class="button" th:href="@{/stages/{id}/modifier(id=${stage.id})}">Modifier</a>
+                <a class="button secondary" th:href="@{/stages}">Retour à la liste</a>
+                <form method="post" th:action="@{/stages/{id}/supprimer(id=${stage.id})}"
+                      onsubmit="return confirm('Voulez-vous supprimer ce stage ?');">
+                    <button class="button danger" type="submit">Supprimer</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

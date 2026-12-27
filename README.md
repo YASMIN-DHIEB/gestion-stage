@@ -1,26 +1,66 @@
 # Gestion des stages
 
-Socle Spring Boot pour la gestion des stages et le suivi des étudiants. Aucune entité métier ni logique métier n’est encore implémentée.
+Application universitaire de gestion des étudiants, enseignants, entreprises et stages, avec une interface SSR en français et une page de suivi.
+
+## Technologies
+
+- Java 21
+- Spring Boot 3.5.16
+- Spring MVC et Thymeleaf pour les pages HTML côté serveur
+- Spring Data JPA et Hibernate pour la persistance
+- Jakarta Validation pour les formulaires
+- MySQL par défaut, H2 en mémoire avec le profil de développement `dev-h2`
+- Maven Wrapper 3.9.11, JUnit et Spring Boot Test
+
+## Architecture et modèle
+
+Les contrôleurs Web appellent les interfaces de service. Les implémentations utilisent les repositories Spring Data JPA. Les templates Thymeleaf réutilisent les fragments d’en-tête, de navigation et de pied de page.
+
+| Entité | Principaux champs |
+| --- | --- |
+| `Etudiant` | id, matricule, nom, prenom, email, telephone, filiere, niveau |
+| `Enseignant` | id, nom, prenom, email, telephone, specialite |
+| `Entreprise` | id, raisonSociale, adresse, secteurActivite, email, telephone, siteWeb |
+| `Stage` | id, sujet, description, dateDebut, dateFin, statut, etudiant, enseignant, entreprise |
+
+Un stage référence un étudiant, un enseignant et une entreprise par des relations `ManyToOne` obligatoires. Chacune de ces entités possède une collection inverse `OneToMany` de stages. La suppression d’un stage conserve ses entités associées. Le statut est une valeur de `StatutStage` parmi `EN_ATTENTE`, `EN_COURS`, `TERMINE` et `ANNULE`. La date de fin doit être strictement postérieure à la date de début.
+
+## Fonctionnalités et routes web
+
+| Méthode | Route | Fonction |
+| --- | --- | --- |
+| GET | `/` | Accueil et navigation |
+| GET | `/etudiants`, `/enseignants`, `/entreprises` | Listes |
+| GET | `/etudiants/nouveau`, `/enseignants/nouveau`, `/entreprises/nouveau` | Formulaires de création |
+| POST | `/etudiants`, `/enseignants`, `/entreprises` | Création |
+| GET | `/etudiants/{id}/modifier`, `/enseignants/{id}/modifier`, `/entreprises/{id}/modifier` | Formulaires de modification |
+| POST | `/etudiants/{id}`, `/enseignants/{id}`, `/entreprises/{id}` | Modification |
+| POST | `/etudiants/{id}/supprimer`, `/enseignants/{id}/supprimer`, `/entreprises/{id}/supprimer` | Suppression |
+| GET | `/stages`, `/stages/nouveau` | Liste et formulaire de création |
+| POST | `/stages` | Création d’un stage |
+| GET | `/stages/{id}`, `/stages/{id}/modifier` | Détails et formulaire de modification |
+| POST | `/stages/{id}`, `/stages/{id}/supprimer` | Modification et suppression |
+| GET | `/suivi` | Liste des stages avec recherche et filtre par statut |
+
+Le suivi accepte les paramètres `recherche` et `statut`. La recherche porte sur le sujet, les noms et le matricule de l’étudiant, ainsi que la raison sociale et le secteur de l’entreprise. Les critères peuvent être combinés.
 
 ## Prérequis
 
-- JDK 21 (vérifier avec `java -version`)
-- MySQL et une base vide nommée `gestion_stages` (nom configurable)
-- Accès Internet au premier lancement pour Maven et les dépendances
+Installer un JDK 21 et vérifier sa sélection avec `java -version`. Le wrapper fournit Maven. Un accès Internet peut être nécessaire au premier téléchargement des dépendances.
 
-Le wrapper fournit Maven 3.9.11. Spring Boot 3.5.16 gère les versions des dépendances.
+## Démarrage avec MySQL
 
-## Démarrage sous Windows (PowerShell)
+Le profil par défaut utilise MySQL. Préparer une base et son schéma avant le démarrage. Avec `ddl-auto: none`, Hibernate ne crée pas les tables automatiquement.
 
-Depuis la racine du projet, sélectionnez votre JDK 21 si nécessaire. Adaptez le chemin à votre installation.
+| Variable | Valeur par défaut |
+| --- | --- |
+| `DB_HOST` | `localhost` |
+| `DB_PORT` | `3306` |
+| `DB_NAME` | `gestion_stages` |
+| `DB_USERNAME` | À renseigner |
+| `DB_PASSWORD` | À renseigner |
 
-```powershell
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
-java -version
-```
-
-Créez la base dans MySQL avec votre outil habituel, puis définissez les variables dans le terminal qui lancera l’application. Saisissez vos propres identifiants. Pour éviter de laisser le mot de passe dans l’historique PowerShell, utilisez une saisie masquée.
+Dans PowerShell, depuis la racine du projet
 
 ```powershell
 $env:DB_HOST = 'localhost'
@@ -32,59 +72,64 @@ $env:DB_PASSWORD = $credential.GetNetworkCredential().Password
 .\mvnw.cmd spring-boot:run
 ```
 
-Ouvrez http://localhost:8080/. Arrêtez l’application avec Ctrl+C. Les variables restent dans le terminal courant. Ne partagez pas les identifiants.
+Ouvrir http://localhost:8080/. La connexion à une instance MySQL réelle reste à valider.
 
-Sur Linux ou macOS, définissez `JAVA_HOME`, `PATH` et les variables `DB_*` dans votre terminal, puis lancez `./mvnw spring-boot:run`. Si nécessaire, rendez le script exécutable avec `chmod +x mvnw`.
+## Développement avec H2
+
+Le profil opt-in `dev-h2` utilise `jdbc:h2:mem:gestion_stages`. La base est temporaire, en mémoire, et ses données disparaissent à l’arrêt de l’application. Hibernate crée et supprime le schéma avec `create-drop`.
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev-h2" "-Dspring-boot.run.arguments=--server.port=8081"
+```
+
+Ouvrir http://localhost:8081/. La console H2 du profil est accessible à http://localhost:8081/h2-console avec l’URL JDBC ci-dessus, l’utilisateur `sa` et un mot de passe vide.
+
+Sur Linux ou macOS, utiliser `./mvnw` à la place de `.\mvnw.cmd` et définir les variables dans le terminal courant.
 
 ## Tests et compilation
 
 ```powershell
 .\mvnw.cmd test
-.\mvnw.cmd package
+.\mvnw.cmd clean verify
 ```
 
-Les tests utilisent H2 en mémoire et ne nécessitent pas MySQL. H2 sert uniquement aux tests. Le lancement normal nécessite une connexion MySQL. Le schéma n’est pas créé automatiquement (`ddl-auto: none`). Sur Linux ou macOS, utilisez `./mvnw` à la place de `.\mvnw.cmd`.
+Les tests utilisent H2 en mémoire. Ils comprennent des tests de services, de rendu MVC et de persistance, notamment la conservation des entités associées après suppression d’un stage.
 
-## Organisation
+## Structure du projet
 
-| Fichier ou dossier | Rôle |
-| --- | --- |
-| `pom.xml` | Dépendances Web, JPA, Thymeleaf, Validation, MySQL, DevTools et tests, ainsi que le plugin Spring Boot. |
-| `mvnw`, `mvnw.cmd` | Lanceurs Maven pour Unix et Windows. |
-| `.mvn/wrapper/maven-wrapper.properties` | Version et distribution du wrapper. |
-| `.gitignore` | Exclut les résultats de compilation et fichiers locaux courants. |
-| `src/main/java/com/iit/gestionstages/GestionStagesApplication.java` | Point d’entrée Spring Boot. |
-| `controller/web/HomeController.java` | Associe la route / au modèle Thymeleaf. |
-| `config/package-info.java` | Réserve le paquet de configuration. |
-| `controller/rest/package-info.java` | Réserve le paquet des contrôleurs REST. |
-| `dto/package-info.java` | Réserve le paquet des objets de transfert. |
-| `entity/package-info.java` | Réserve le paquet des entités. |
-| `repository/package-info.java` | Réserve le paquet des interfaces Spring Data. |
-| `service/package-info.java` | Réserve le paquet des services. |
-| `src/main/resources/application.yml` | Configuration MySQL par variables d’environnement et réglages JPA et Thymeleaf. |
-| `src/main/resources/templates/home.html` | Page d’accueil Thymeleaf. |
-| `src/main/resources/static/css/home.css` | Styles de la page d’accueil. |
-| `src/main/resources/static/js/.gitkeep` | Conserve le dossier JavaScript vide dans Git. |
-| `src/test/java/com/iit/gestionstages/HomeControllerTest.java` | Vérifie la page rendue et la feuille de styles. |
-| `README.md` | Instructions et journal de mise en place. |
+```text
+src/
+├── main/
+│   ├── java/com/iit/gestionstages/
+│   │   ├── GestionStagesApplication.java
+│   │   ├── config/
+│   │   ├── controller/
+│   │   │   ├── rest/                 # package réservé
+│   │   │   └── web/                  # contrôleurs MVC
+│   │   │       └── form/             # StageForm
+│   │   ├── dto/                      # package réservé
+│   │   ├── entity/
+│   │   ├── repository/
+│   │   └── service/
+│   │       └── impl/
+│   └── resources/
+│       ├── application.yml
+│       ├── application-dev-h2.yml
+│       ├── static/
+│       │   ├── css/
+│       │   └── js/
+│       └── templates/
+│           ├── home.html
+│           ├── fragments/
+│           ├── etudiants/
+│           ├── enseignants/
+│           ├── entreprises/
+│           ├── stages/
+│           └── suivi/
+└── test/java/com/iit/gestionstages/
+    ├── HomeControllerTest.java
+    ├── controller/web/
+    └── service/impl/
+```
 
-Les chemins des paquets Java abrégés dans le tableau se trouvent sous `src/main/java/com/iit/gestionstages/`.
-
-## Répartition
-
-- Yasmin travaille dans `controller/web`, `templates` et `static` pour l’interface SSR.
-- Manar travaille dans `controller/rest`, `dto` et `static` pour l’API et l’interface CSR.
-- Roua travaille dans `entity`, `repository`, `service` et sur la configuration de la base et Docker.
-
-Coordonnez les noms des routes et les DTO avant de relier les interfaces à l’API. Aucun conteneur ni modèle métier n’est fourni à ce stade.
-
-## Journal de mise en place
-
-- `Get-Location` et `Get-ChildItem -Force -Name` ont vérifié le dossier. `Get-ChildItem -Recurse -Force -Filter AGENTS.md` a recherché les instructions locales.
-- `java -version`, `mvn -version` et `Get-Command java,mvn` ont identifié les outils. Les commandes `Get-ChildItem` sur les installations Java, `Env:JAVA_HOME` et le cache Maven ont vérifié les versions et fichiers disponibles.
-- `git status --short --branch` a vérifié si le dossier était un dépôt. Aucun dépôt n’a été trouvé.
-- Les commandes PowerShell `Test-Path`, `Join-Path`, `Split-Path`, `Directory.CreateDirectory` et `File.WriteAllText` ont vérifié les destinations et créé les fichiers du projet. Le test initial a ensuite été remplacé par un test de rendu complet.
-- `mvn -N org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dmaven=3.9.11` a généré les trois fichiers du wrapper. Une première tentative a échoué sur les permissions du cache Maven, puis la commande a réussi avec l’accès au cache.
-- `.\mvnw.cmd -B -ntp test` lance la compilation et les tests avec Java 21. Les commandes `Get-ChildItem` et `Get-Content` ont contrôlé les fichiers générés et leur contenu.
-
-Aucune branche ni aucun commit Git n’a été créé.
+Le fichier `pom.xml` définit les dépendances et versions. Les scripts `mvnw` et `mvnw.cmd` utilisent la distribution définie dans `.mvn/wrapper/maven-wrapper.properties`.

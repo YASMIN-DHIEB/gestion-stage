@@ -5,6 +5,7 @@ import com.iit.gestionstages.repository.StageRepository;
 import com.iit.gestionstages.service.StageService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -65,5 +66,15 @@ public class StageServiceImpl implements StageService {
         existingStage.setEntreprise(stage.getEntreprise());
 
         return stageRepository.save(existingStage);
+    }
+
+    @Override
+    @Transactional
+    public void deleteById(Long id) {
+        Stage stage = stageRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Stage non trouvé avec l'id : " + id
+                ));
+        stageRepository.delete(stage);
     }
 }

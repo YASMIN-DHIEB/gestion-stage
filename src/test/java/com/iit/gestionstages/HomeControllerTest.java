@@ -30,9 +30,11 @@ class HomeControllerTest {
                 .andExpect(content().string(containsString("Gestion des stages")))
                 .andExpect(content().string(containsString("class=\"site-header\"")))
                 .andExpect(content().string(containsString("class=\"site-footer\"")))
-                .andExpect(content().string(containsString("href=\"/#stages\"")))
-                .andExpect(content().string(containsString("href=\"/#etudiants\"")))
-                .andExpect(content().string(containsString("href=\"/#suivi\"")));
+                .andExpect(content().string(containsString("href=\"/stages\"")))
+                .andExpect(content().string(containsString("href=\"/etudiants\"")))
+                .andExpect(content().string(containsString("href=\"/enseignants\"")))
+                .andExpect(content().string(containsString("href=\"/entreprises\"")))
+                .andExpect(content().string(containsString("href=\"/suivi\"")));
     }
 
     @Test
