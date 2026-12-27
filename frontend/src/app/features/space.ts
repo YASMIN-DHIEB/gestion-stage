@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../core/theme';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
@@ -8,10 +9,11 @@ interface Entry { id: number; type: string; titre: string; contenu: string; lien
 
 @Component({
   selector: 'app-space',
-  imports: [DatePipe],
+  imports: [ThemeToggle, DatePipe],
   template: `
     <header>
       <h1>Mes étudiants</h1>
+      <app-theme-toggle />
     </header>
     <p class="error" role="alert">{{ error() }}</p>
     <div class="split">

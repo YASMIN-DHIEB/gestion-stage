@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../core/theme';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -7,10 +8,10 @@ import { Row, overview } from '../core/overview';
 
 @Component({
   selector: 'app-teacher',
-  imports: [DatePipe, RouterLink],
+  imports: [ThemeToggle, DatePipe, RouterLink],
   template: `
     <header><div><h1>Tableau de bord Enseignant</h1><small>Supervision des stagiaires affectés, réunions et validations</small></div>
-      <a class="primary button" routerLink="/encadrant/suivi"><span class="icon">event</span>Planifier une réunion</a></header>
+      <div class="tools"><app-theme-toggle /><a class="primary button" routerLink="/encadrant/suivi"><span class="icon">event</span>Planifier une réunion</a></div></header>
     <p class="error">{{ error() }}</p>
     <div class="kpis">
       @for (k of kpis(); track k[1]) {

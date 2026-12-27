@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../core/theme';
 import { DatePipe } from '@angular/common';
 import { Component, ElementRef, computed, inject, input, signal, viewChild, OnInit } from '@angular/core';
 import { FormControl, FormRecord, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -9,7 +10,7 @@ type Option = [string | number, string];
 
 @Component({
   selector: 'app-resource-page',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ThemeToggle, ReactiveFormsModule, DatePipe],
   templateUrl: './resource-page.html',
 })
 export class ResourcePage implements OnInit {

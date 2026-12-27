@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../core/theme';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -8,13 +9,13 @@ interface Entry { id: number; type: string; titre: string; contenu: string; lien
 
 @Component({
   selector: 'app-student',
-  imports: [DatePipe],
+  imports: [ThemeToggle, DatePipe],
   template: `
     <header id="top">
       <div><h1>Tableau de bord Étudiant</h1>
         <small>{{ stage()?.['sujet'] ?? 'Aucun stage pour le moment' }}</small></div>
       <div class="tools">
-        <button type="button" class="square" aria-label="Changer de thème" (click)="theme()"><span class="icon">light_mode</span></button>
+        <app-theme-toggle />
         <button type="button" class="square" aria-label="Avis et réunions" (click)="show('feedback')">
           <span class="icon">notifications</span>@if (news()) { <em>{{ news() }}</em> }</button>
         <button type="button" class="primary" [disabled]="!stage()" (click)="dialog.showModal()">
@@ -145,10 +146,5 @@ export class Student {
 
   show(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  theme() {
-    const root = document.documentElement;
-    root.dataset['theme'] = root.dataset['theme'] === 'light' ? 'dark' : 'light';
   }
 }

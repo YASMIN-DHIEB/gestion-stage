@@ -1,6 +1,7 @@
 <header>
   <h1>{{ resource().title }}</h1>
   <div id="tools">
+    <app-theme-toggle />
     <input type="search" placeholder="Rechercher" aria-label="Rechercher"
            (input)="query.set($any($event.target).value)">
     @if (resource().path === 'stages') {

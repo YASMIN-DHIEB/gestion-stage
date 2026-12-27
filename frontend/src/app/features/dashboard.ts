@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../core/theme';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, errorMessage } from '../core/api';
@@ -6,10 +7,10 @@ import { Row, overview } from '../core/overview';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [ThemeToggle, RouterLink],
   template: `
     <header><div><h1>Tableau de bord Administrateur</h1><small>Pilotage des affectations et suivi de la promotion</small></div>
-      <a class="primary button" routerLink="/stages" [queryParams]="{ new: 1 }"><span class="icon">add</span>Nouvelle affectation</a></header>
+      <div class="tools"><app-theme-toggle /><a class="primary button" routerLink="/stages" [queryParams]="{ new: 1 }"><span class="icon">add</span>Nouvelle affectation</a></div></header>
     <p class="error">{{ error() }}</p>
     <div class="kpis">
       @for (k of kpis(); track k[1]) {

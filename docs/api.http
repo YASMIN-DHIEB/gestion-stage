@@ -1,30 +1,42 @@
 ### Needs the "REST Client" extension. Click "Send Request" above each call.
 @host = http://localhost:8081
+
 ### 1. Create a student
 POST {{host}}/api/etudiants
 Content-Type: application/json
+
 {"matricule":"ET001","nom":"Ben Ali","prenom":"Sara","email":"sara@example.tn"}
+
 ### 2. Create a company
 POST {{host}}/api/entreprises
 Content-Type: application/json
+
 {"raisonSociale":"Societe Demo"}
-17
+
 ### 3. Create a teacher
 POST {{host}}/api/enseignants
 Content-Type: application/json
+
 {"nom":"Trabelsi","prenom":"Ali","email":"ali@example.tn"}
+
 ### 4. Create a stage (use the ids returned above)
 POST {{host}}/api/stages
 Content-Type: application/json
+
 {"sujet":"Application web","dateDebut":"2027-02-01","dateFin":"2027-05-01",
  "etudiantId":1,"enseignantId":1,"entrepriseId":1}
+
 ### 5. Assign or change the teacher
 PUT {{host}}/api/stages/1/enseignant/1
+
 ### 6. Statistics
 GET {{host}}/api/stages/statistiques
+
 ### 7. Validation error, expect 400
 POST {{host}}/api/etudiants
 Content-Type: application/json
+
 {"email":"wrong"}
+
 ### 8. Not found, expect 404
 GET {{host}}/api/etudiants/9999

@@ -1,10 +1,11 @@
+import { ThemeToggle } from './core/theme';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Auth, Role } from './core/auth';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [ThemeToggle, RouterOutlet, RouterLink, RouterLinkActive],
   styles: ':host { display: contents }',
   template: `
     @if (auth.user(); as u) {
@@ -23,6 +24,7 @@ import { Auth, Role } from './core/auth';
       <main><router-outlet /></main>
     } @else {
       <div class="sign">
+        <div class="corner"><app-theme-toggle /></div>
         <section class="hero">
           <span class="brand"><i>ST</i><span>StageTrack<small>Plateforme universitaire</small></span></span>
           <div>
