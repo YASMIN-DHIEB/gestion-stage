@@ -20,4 +20,6 @@ public interface StageService {
     Stage create(Stage stage);
 
     Stage update(Long id, Stage stage);
+
+    void deleteById(Long id);
 }

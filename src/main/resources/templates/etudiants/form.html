@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulaire étudiant | Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/etudiants.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main id="main-content" class="page-container">
+        <section class="student-panel">
+            <h1 th:text="${etudiantId == null ? 'Ajouter un étudiant' : 'Modifier un étudiant'}"></h1>
+            <form class="student-form" method="post" th:object="${etudiant}"
+                  th:action="${etudiantId == null} ? @{/etudiants} : @{/etudiants/{id}(id=${etudiantId})}" novalidate>
+                <div class="notice error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                    <p th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+                </div>
+                <div class="form-field">
+                    <label for="matricule">Matricule</label>
+                    <input id="matricule" type="text" th:field="*{matricule}">
+                    <span class="field-error" th:errors="*{matricule}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="nom">Nom</label>
+                    <input id="nom" type="text" th:field="*{nom}">
+                    <span class="field-error" th:errors="*{nom}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="prenom">Prénom</label>
+                    <input id="prenom" type="text" th:field="*{prenom}">
+                    <span class="field-error" th:errors="*{prenom}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" th:field="*{email}">
+                    <span class="field-error" th:errors="*{email}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="telephone">Téléphone</label>
+                    <input id="telephone" type="tel" th:field="*{telephone}">
+                    <span class="field-error" th:errors="*{telephone}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="filiere">Filière</label>
+                    <input id="filiere" type="text" th:field="*{filiere}">
+                    <span class="field-error" th:errors="*{filiere}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="niveau">Niveau</label>
+                    <input id="niveau" type="text" th:field="*{niveau}">
+                    <span class="field-error" th:errors="*{niveau}"></span>
+                </div>
+                <div class="student-actions">
+                    <button class="button" type="submit">Enregistrer</button>
+                    <a class="button secondary" th:href="@{/etudiants}">Annuler</a>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

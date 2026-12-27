@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suivi des stages | Gestion des stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/etudiants.css}">
+    <link rel="stylesheet" th:href="@{/css/suivi.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main id="main-content" class="page-container">
+        <div class="student-heading"><h1>Suivi des stages</h1></div>
+        <form class="student-panel suivi-filters" method="get" th:action="@{/suivi}">
+            <div class="form-field">
+                <label for="recherche">Rechercher</label>
+                <input id="recherche" name="recherche" type="search" th:value="${recherche}"
+                       placeholder="Sujet, étudiant ou entreprise">
+            </div>
+            <div class="form-field">
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut">
+                    <option value="">Tous les statuts</option>
+                    <option th:each="option : ${statuts}" th:value="${option.name()}"
+                            th:selected="${statut == option.name()}" th:text="${option.name()}"></option>
+                </select>
+            </div>
+            <div class="student-actions">
+                <button class="button" type="submit">Rechercher</button>
+                <a class="button secondary" th:href="@{/suivi}">Réinitialiser</a>
+            </div>
+        </form>
+        <p class="notice error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <p class="student-panel" th:if="${#lists.isEmpty(stages) and error == null}">Aucun stage ne correspond aux critères.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(stages)}">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Sujet</th>
+                        <th scope="col">Étudiant</th>
+                        <th scope="col">Enseignant</th>
+                        <th scope="col">Entreprise</th>
+                        <th scope="col">Début</th>
+                        <th scope="col">Fin</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Détails</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stage : ${stages}">
+                        <td th:text="${stage.sujet}"></td>
+                        <td th:text="|${stage.etudiant.prenom} ${stage.etudiant.nom}|"></td>
+                        <td th:text="|${stage.enseignant.prenom} ${stage.enseignant.nom}|"></td>
+                        <td th:text="${stage.entreprise.raisonSociale}"></td>
+                        <td th:text="${stage.dateDebut}"></td>
+                        <td th:text="${stage.dateFin}"></td>
+                        <td th:text="${stage.statut}"></td>
+                        <td><a class="button secondary" th:href="@{/stages/{id}(id=${stage.id})}">Détails</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

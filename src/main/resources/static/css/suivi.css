@@ -1,0 +1,31 @@
+.suivi-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.suivi-filters .form-field {
+    flex: 1 1 12rem;
+}
+
+.suivi-filters select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #8295a8;
+    border-radius: 0.4rem;
+    background: white;
+    font: inherit;
+}
+
+@media (max-width: 40rem) {
+    .suivi-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .suivi-filters .form-field {
+        flex: auto;
+    }
+}
