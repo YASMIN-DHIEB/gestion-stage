@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Espace CSR | Gestion des stages</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap Stage | Suivi des stages</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="/">Gestion des stages</a>
-        <nav class="site-nav" id="tabs" aria-label="Sections"></nav>
-    </div>
-</header>
-<main class="page-container">
+<aside>
+  <a class="brand" href="/">Cap Stage</a>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <button id="theme" type="button">Changer de thème</button>
+</aside>
+<main>
+  <header>
     <h1 id="title"></h1>
-    <p id="message" role="alert"></p>
-    <div id="filters"></div>
-    <form id="form"></form>
-    <div class="table-wrap"><table id="table"></table></div>
+    <div id="tools">
+      <input id="search" type="search" placeholder="Rechercher" aria-label="Rechercher">
+      <span id="filters"></span>
+      <button id="add" class="primary" type="button"></button>
+    </div>
+  </header>
+  <section id="view"></section>
 </main>
+<dialog id="drawer"><form id="form"></form></dialog>
+<div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
